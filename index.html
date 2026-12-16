@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MADJEED 2.0 SUPER JUS — Jus naturels livrés à Parakou</title>
   <meta name="description" content="MADJEED 2.0 SUPER JUS : commandez vos jus naturels bien fraîche de bissap, yaourt, ananas, baobab et café à Parakou. Livraison rapide, paiement à la livraison.">
+  <meta property="og:title" content="MADJEED 2.0 SUPER JUS — Bien fraîche à Parakou">
+  <meta property="og:description" content="Bissap, yaourt, ananas, baobab, café. Commandez en 2 minutes sur WhatsApp, payez à la livraison.">
+  <meta property="og:image" content="affiche.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <header class="header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#accueil">
         <span class="brand-logo">🍹</span>
@@ -18,6 +23,7 @@
       </a>
       <nav class="nav">
         <a href="#catalogue">Nos jus</a>
+        <a href="#etapes">Commander</a>
         <a href="#zones">Zones de livraison</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -28,12 +34,16 @@
   </header>
 
   <section class="hero" id="accueil">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
     <div class="container hero-inner">
       <div class="hero-text">
         <p class="hero-badge">Bien fraîche ! · 100 % naturel · Fabriqué à Parakou</p>
-        <h1>MADJEED 2.0 SUPER JUS : des jus bien fraîche, livrés chez vous à Parakou</h1>
+        <h1>MADJEED 2.0 SUPER JUS : <span class="grad">des jus bien fraîche</span>, livrés chez vous à Parakou</h1>
         <p class="hero-sub">Bissap, yaourt, ananas, baobab et café. Commandez en 2 minutes, payez à la livraison (espèces ou Mobile Money).</p>
         <a href="#catalogue" class="btn btn-primary">Voir nos jus</a>
+        <a href="#etapes" class="btn btn-ghost">Comment ça marche ?</a>
       </div>
       <div class="hero-cards">
         <img class="hero-affiche" src="affiche.jpeg" alt="Affiche MADJEED 2.0 SUPER JUS — bien fraîche !">
@@ -43,18 +53,40 @@
 
   <main class="container">
     <section id="catalogue" class="section">
-      <h2>Nos jus du jour</h2>
-      <p class="section-sub">Prix en FCFA · Bouteilles de 500 ml (1 L disponible en option)</p>
+      <h2 data-reveal>Nos jus du jour</h2>
+      <p class="section-sub" data-reveal>Prix en FCFA · Bouteilles de 500 ml et 1 L</p>
       <div class="products" id="products"></div>
     </section>
 
-    <section id="zones" class="section">
-      <h2>Zones de livraison à Parakou</h2>
-      <p class="section-sub">Livraison du lundi au samedi, de 8h à 20h. Frais de livraison : 200 FCFA (offerts dès 5 000 FCFA d'achat).</p>
-      <div class="zones" id="zones-list"></div>
+    <section id="etapes" class="section">
+      <h2 data-reveal>Commander, c'est simple</h2>
+      <p class="section-sub" data-reveal>Trois étapes, moins de deux minutes.</p>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <div class="step-num">1</div>
+          <strong>Choisissez vos jus</strong>
+          <p>Ajoutez vos bouteilles préférées au panier, en 500 ml ou 1 L.</p>
+        </div>
+        <div class="step" data-reveal style="--d:120ms">
+          <div class="step-num">2</div>
+          <strong>Envoyez sur WhatsApp</strong>
+          <p>Remplissez le formulaire : votre commande part directement sur notre WhatsApp.</p>
+        </div>
+        <div class="step" data-reveal style="--d:240ms">
+          <div class="step-num">3</div>
+          <strong>Payez à la livraison</strong>
+          <p>Espèces, MTN MoMo ou Moov Money, au moment de recevoir vos jus bien fraîche.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="section contact">
+    <section id="zones" class="section">
+      <h2 data-reveal>Zones de livraison à Parakou</h2>
+      <p class="section-sub" data-reveal>Livraison du lundi au samedi, de 8h à 20h. Frais de livraison : 200 FCFA (offerts dès 5 000 FCFA d'achat).</p>
+      <div class="zones" id="zones-list" data-reveal></div>
+    </section>
+
+    <section id="contact" class="section contact" data-reveal>
       <div>
         <h2>Contact</h2>
         <p>📞 Appel : <span data-info="phone"></span></p>
@@ -66,8 +98,8 @@
     </section>
   </main>
 
-  <div class="cart-overlay" id="cart-overlay" hidden></div>
-  <aside class="cart-panel" id="cart-panel" aria-label="Panier" hidden>
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Panier">
     <div class="cart-head">
       <h3>Votre panier</h3>
       <button class="icon-btn" id="close-cart" aria-label="Fermer le panier">✕</button>
@@ -76,7 +108,7 @@
     <div class="cart-foot" id="cart-foot"></div>
   </aside>
 
-  <div class="modal-overlay" id="order-overlay" hidden>
+  <div class="modal-overlay" id="order-overlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
       <div class="modal-head">
         <h3 id="order-title">Finaliser la commande</h3>
@@ -103,7 +135,7 @@
         <label>Mode de paiement (à la livraison)
           <select id="f-payment" required>
             <option value="Espèces">Espèces</option>
-            <option value="MTN MoMo">MTN MoMo</option>
+            <option value="MTN MoMo">MTN MoMo (01 96 62 20 47)</option>
             <option value="Moov Money">Moov Money</option>
           </select>
         </label>
@@ -116,6 +148,13 @@
       </form>
     </div>
   </div>
+
+  <button class="fab" id="fab-cart" aria-label="Ouvrir le panier">
+    🛒<span class="fab-count" id="fab-count">0</span>
+  </button>
+
+  <div class="toast-container" id="toast-container"></div>
+  <div class="confetti-layer" id="confetti-layer"></div>
 
   <footer class="footer">
     <div class="container">
