@@ -267,7 +267,7 @@ body {
 }
 .section-sub { color: var(--muted); margin-bottom: 30px; font-size: 0.95rem; }
 
-[data-reveal] {
+[data-reveal].reveal-init {
   opacity: 0;
   transform: translateY(34px) scale(0.98);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
@@ -657,5 +657,5 @@ body {
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; transform: none; }
+  [data-reveal].reveal-init { opacity: 1; transform: none; }
 }

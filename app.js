@@ -310,9 +310,14 @@ const revealObserver = ("IntersectionObserver" in window)
 
 function observeReveals() {
   document.querySelectorAll("[data-reveal]").forEach((el) => {
-    if (revealObserver) revealObserver.observe(el);
-    else el.classList.add("visible");
+    if (revealObserver) {
+      el.classList.add("reveal-init");
+      revealObserver.observe(el);
+    }
   });
+  setTimeout(() => {
+    document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("visible"));
+  }, 2500);
 }
 
 const header = document.getElementById("site-header");
