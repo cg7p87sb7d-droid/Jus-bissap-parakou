@@ -297,15 +297,23 @@ document.addEventListener("click", (e) => {
 document.getElementById("f-zone").addEventListener("change", updateOrderTotal);
 document.getElementById("order-form").addEventListener("submit", handleFormSubmit);
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (en.isIntersecting) {
-      en.target.classList.add("visible");
-      revealObserver.unobserve(en.target);
-    }
+const revealObserver = ("IntersectionObserver" in window)
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("visible");
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 })
+  : null;
+
+function observeReveals() {
+  document.querySelectorAll("[data-reveal]").forEach((el) => {
+    if (revealObserver) revealObserver.observe(el);
+    else el.classList.add("visible");
   });
-}, { threshold: 0.12 });
-document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+}
 
 const header = document.getElementById("site-header");
 const progressBar = document.getElementById("progress-bar");
@@ -332,4 +340,5 @@ document.querySelector('[data-info="momo"]').textContent = CONFIG.momoNumber;
 document.getElementById("year").textContent = new Date().getFullYear();
 renderProducts();
 renderZones();
+observeReveals();
 renderCart();
