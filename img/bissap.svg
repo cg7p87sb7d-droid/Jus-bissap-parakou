@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#7f1d2f"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#ffe4e6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <g>
+    <path d="M128 50 L128 78 C100 92 88 112 88 142 L88 238 C88 256 100 264 118 264 L182 264 C200 264 212 256 212 238 L212 142 C212 112 200 92 172 78 L172 50 Z" fill="#ffffff" opacity="0.55"/>
+    <path d="M94 96 L206 96 L206 238 C206 250 198 258 182 258 L118 258 C102 258 94 250 94 238 Z" fill="url(#liq)"/>
+    <ellipse cx="150" cy="96" rx="56" ry="8" fill="#fb7185"/>
+    <circle cx="120" cy="130" r="5" fill="#fecdd3" opacity="0.7"/>
+    <circle cx="168" cy="150" r="4" fill="#fecdd3" opacity="0.6"/>
+    <circle cx="140" cy="140" r="3" fill="#fecdd3" opacity="0.5"/>
+    <circle cx="185" cy="120" r="3" fill="#fecdd3" opacity="0.5"/>
+    <rect x="90" y="168" width="120" height="46" rx="9" fill="#ffffff"/>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="16" fill="#7f1d2f">BISSAP</text>
+    <text x="150" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#e11d48">MADJEED 2.0 SUPER JUS</text>
+    <rect x="124" y="26" width="52" height="24" rx="7" fill="#f59e0b"/>
+    <rect x="124" y="34" width="52" height="6" fill="#fbbf24"/>
+    <rect x="98" y="104" width="10" height="130" rx="5" fill="#ffffff" opacity="0.35"/>
+    <g>
+      <circle cx="236" cy="76" r="16" fill="#e11d48"/>
+      <circle cx="236" cy="76" r="7" fill="#fda4af"/>
+      <circle cx="222" cy="62" r="8" fill="#e11d48"/>
+      <circle cx="250" cy="62" r="8" fill="#e11d48"/>
+      <circle cx="222" cy="90" r="8" fill="#e11d48"/>
+      <circle cx="250" cy="90" r="8" fill="#e11d48"/>
+    </g>
+  </g>
+</svg>

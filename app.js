@@ -4,6 +4,8 @@ try {
 } catch (e) {
   cart = {};
 }
+const knownIds = new Set(["bissap", "yaourt", "ananas", "baobab", "cafe"]);
+Object.keys(cart).forEach((k) => { if (!knownIds.has(k)) delete cart[k]; });
 
 function saveCart() {
   localStorage.setItem("be_cart", JSON.stringify(cart));
@@ -85,18 +87,13 @@ function renderProducts() {
     card.setAttribute("data-reveal", "");
     card.style.setProperty("--d", (idx % 3) * 90 + "ms");
     card.innerHTML = `
-      <div class="product-emoji">${p.emoji}</div>
+      <div class="product-visual"><img src="${p.image}" alt="${p.name} MADJEED 2.0 SUPER JUS" loading="lazy"></div>
       ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
       <h3>${p.name}</h3>
       <p class="product-desc">${p.desc}</p>
-      <div class="product-prices">
-        <button class="price-option" data-add="${p.id}" data-size="500ml" data-price="${p.price500}">
-          <strong>500 ml</strong><span>${formatFcfa(p.price500)}</span>
-        </button>
-        <button class="price-option" data-add="${p.id}" data-size="1L" data-price="${p.price1l}">
-          <strong>1 L</strong><span>${formatFcfa(p.price1l)}</span>
-        </button>
-      </div>`;
+      <button class="price-option solo" data-add="${p.id}">
+        <strong>1 unité</strong><span>${formatFcfa(p.price)}</span>
+      </button>`;
     wrap.appendChild(card);
   });
 }
@@ -145,7 +142,7 @@ function renderCart() {
     row.style.animationDelay = idx * 50 + "ms";
     row.innerHTML = `
       <div class="cart-line-info">
-        <strong>${l.emoji} ${l.name} <small>(${l.size})</small></strong>
+        <strong>${l.emoji} ${l.name}</strong>
         <span>${formatFcfa(l.price)} × ${l.qty} = <strong>${formatFcfa(l.price * l.qty)}</strong></span>
       </div>
       <div class="qty">
@@ -203,7 +200,7 @@ function updateOrderTotal() {
 function buildOrderMessage(f) {
   const zone = f.zone;
   const fee = deliveryFee(zone);
-  const lines = cartEntries().map((l) => `• ${l.qty} × ${l.name} (${l.size}) — ${formatFcfa(l.price * l.qty)}`);
+  const lines = cartEntries().map((l) => `• ${l.qty} × ${l.name} — ${formatFcfa(l.price * l.qty)}`);
   return (
     `*NOUVELLE COMMANDE — ${CONFIG.businessName}*\n\n` +
     lines.join("\n") +
@@ -243,7 +240,7 @@ function handleFormSubmit(e) {
     time: document.getElementById("f-time").value,
     payment: document.getElementById("f-payment").value,
     notes: document.getElementById("f-notes").value.trim(),
-    items: cartEntries().map((l) => ({ name: l.name, size: l.size, qty: l.qty, price: l.price })),
+    items: cartEntries().map((l) => ({ name: l.name, qty: l.qty, price: l.price })),
     subtotal: subtotal(),
     delivery: deliveryFee(zone),
     total: total(zone),
@@ -267,16 +264,15 @@ document.addEventListener("click", (e) => {
   if (add) {
     const id = add.dataset.add;
     const p = CONFIG.products.find((x) => x.id === id);
-    const key = id + "-" + add.dataset.size;
-    if (!cart[key]) cart[key] = { key, id, name: p.name, emoji: p.emoji, size: add.dataset.size, price: Number(add.dataset.price), qty: 0 };
-    cart[key].qty += 1;
+    if (!cart[id]) cart[id] = { key: id, id, name: p.name, emoji: p.emoji, price: p.price, qty: 0 };
+    cart[id].qty += 1;
     saveCart();
     renderCart();
     const fab = document.getElementById("fab-cart");
     fab.classList.remove("bounce");
     void fab.offsetWidth;
     fab.classList.add("bounce");
-    toast(p.emoji + " " + p.name + " (" + add.dataset.size + ") ajouté au panier", "🛒");
+    toast(p.emoji + " " + p.name + " ajouté au panier", "🛒");
     return;
   }
   const inc = e.target.closest("[data-inc]");

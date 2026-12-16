@@ -238,7 +238,7 @@
       }
       body.innerHTML = "";
       orders.forEach((o) => {
-        const items = o.items.map((i) => `${i.qty} × ${i.name} <small>(${i.size})</small>`).join("<br>");
+        const items = o.items.map((i) => `${i.qty} × ${i.name}`).join("<br>");
         const waPhone = o.phone.replace(/[^0-9]/g, "").replace(/^229/, "").replace(/^0/, "");
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -290,7 +290,7 @@
       const rows = [["Réf", "Date", "Nom", "Téléphone", "Quartier", "Heure", "Paiement", "Articles", "Sous-total", "Livraison", "Total", "Statut"]];
       getOrders().forEach((o) => {
         rows.push([o.ref, new Date(o.date).toLocaleString("fr-FR"), o.name, o.phone, o.zone, o.time, o.payment,
-          o.items.map((i) => i.qty + "x " + i.name + " " + i.size).join(" | "),
+          o.items.map((i) => i.qty + "x " + i.name).join(" | "),
           o.subtotal, o.delivery, o.total, o.status]);
       });
       const csv = "\uFEFF" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(";")).join("\n");

@@ -4,7 +4,7 @@ const CONFIG = {
   contactPhone: "01 94 77 61 14",
   momoNumber: "01 96 62 20 47",
   deliveryFee: 200,
-  freeDeliveryFrom: 5000,
+  freeDeliveryFrom: 2000,
   zoneDeliveryFee: {
     "Centre-ville": 200,
     "Albarika": 200,
@@ -27,8 +27,8 @@ const CONFIG = {
       name: "Jus de Bissap",
       emoji: "🌺",
       desc: "Hibiscus infusé à froid, menthe fraîche, léger goût gingembre. Rafraîchissant et riche en antioxydants.",
-      price500: 500,
-      price1l: 900,
+      price: 100,
+      image: "img/bissap.svg",
       tag: "Best-seller"
     },
     {
@@ -36,17 +36,17 @@ const CONFIG = {
       name: "Jus de Yaourt",
       emoji: "🥛",
       desc: "Yaourt local onctueux, vanille nature, toucher de lait concentré. Parfait au petit-déjeuner.",
-      price500: 750,
-      price1l: 1400,
+      price: 500,
+      image: "img/yaourt.svg",
       tag: null
     },
     {
       id: "ananas",
       name: "Jus d'Ananas",
       emoji: "🍍",
-      desc: "Ananas pressé du jour, sans sucre ajouté, 100 % pur jus. Sweet et acidulé comme il faut.",
-      price500: 500,
-      price1l: 900,
+      desc: "Ananas pressé du jour, sans sucre ajouté, 100 % pur jus. Sucré et acidulé comme il faut.",
+      price: 100,
+      image: "img/ananas.svg",
       tag: "Sans sucre ajouté"
     },
     {
@@ -54,8 +54,8 @@ const CONFIG = {
       name: "Jus de Baobab (Bouye)",
       emoji: "🌳",
       desc: "Pulpe de baobab, douceur de vanille, très riche en vitamine C. Le goût authentique du Bouye.",
-      price500: 600,
-      price1l: 1100,
+      price: 100,
+      image: "img/baobab.svg",
       tag: null
     },
     {
@@ -63,8 +63,8 @@ const CONFIG = {
       name: "Jus de Café",
       emoji: "☕",
       desc: "Café du Borgou infusé froid, lait frais, glace. Énergie douce pour la journée.",
-      price500: 750,
-      price1l: 1400,
+      price: 100,
+      image: "img/cafe.svg",
       tag: "Nouveau"
     }
   ]

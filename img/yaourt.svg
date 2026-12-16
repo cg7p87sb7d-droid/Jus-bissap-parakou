@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <g>
+    <path d="M104 96 L196 96 L186 246 C185 256 177 262 167 262 L133 262 C123 262 115 256 114 246 Z" fill="#ffffff" opacity="0.6"/>
+    <path d="M109 106 L191 106 L182 244 C181 252 175 257 167 257 L133 257 C125 257 119 252 118 244 Z" fill="url(#liq)"/>
+    <path d="M118 130 C130 118 142 142 150 130 C158 118 170 142 182 130" stroke="#f59e0b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="150" cy="96" rx="46" ry="10" fill="#f3f4f6"/>
+    <ellipse cx="150" cy="92" rx="46" ry="10" fill="#e5e7eb"/>
+    <ellipse cx="150" cy="90" rx="40" ry="7" fill="#f9fafb"/>
+    <rect x="112" y="168" width="76" height="44" rx="9" fill="#ffffff"/>
+    <text x="150" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="15" fill="#92400e">YAOURT</text>
+    <text x="150" y="203" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#d97706">MADJEED 2.0</text>
+    <rect x="144" y="40" width="12" height="60" rx="6" fill="#f43f5e" transform="rotate(8 150 70)"/>
+    <circle cx="222" cy="70" r="9" fill="#fde68a"/>
+    <circle cx="236" cy="86" r="6" fill="#fbbf24"/>
+    <circle cx="74" cy="90" r="7" fill="#fde68a"/>
+  </g>
+</svg>

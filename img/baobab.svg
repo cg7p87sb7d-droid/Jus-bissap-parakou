@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efe0c3"/>
+      <stop offset="100%" stop-color="#c9a86a"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefdf8"/>
+      <stop offset="100%" stop-color="#f5ecd7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <g>
+    <path d="M128 50 L128 78 C100 92 88 112 88 142 L88 238 C88 256 100 264 118 264 L182 264 C200 264 212 256 212 238 L212 142 C212 112 200 92 172 78 L172 50 Z" fill="#ffffff" opacity="0.55"/>
+    <path d="M94 96 L206 96 L206 238 C206 250 198 258 182 258 L118 258 C102 258 94 250 94 238 Z" fill="url(#liq)"/>
+    <ellipse cx="150" cy="96" rx="56" ry="8" fill="#efe0c3"/>
+    <circle cx="120" cy="132" r="5" fill="#fffbeb" opacity="0.8"/>
+    <circle cx="170" cy="150" r="4" fill="#fffbeb" opacity="0.7"/>
+    <circle cx="142" cy="142" r="3" fill="#fffbeb" opacity="0.6"/>
+    <rect x="90" y="168" width="120" height="46" rx="9" fill="#ffffff"/>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="16" fill="#7c5a2e">BAOBAB</text>
+    <text x="150" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#a1864e">MADJEED 2.0 SUPER JUS</text>
+    <rect x="124" y="26" width="52" height="24" rx="7" fill="#92400e"/>
+    <rect x="124" y="34" width="52" height="6" fill="#b45309"/>
+    <rect x="98" y="104" width="10" height="130" rx="5" fill="#ffffff" opacity="0.35"/>
+    <g>
+      <path d="M232 92 C232 74 246 64 260 66 C258 82 246 92 232 92" fill="#4d7c0f"/>
+      <path d="M232 92 C232 76 220 66 206 68 C208 84 220 92 232 92" fill="#65a30d"/>
+      <path d="M232 92 L232 104" stroke="#4d7c0f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

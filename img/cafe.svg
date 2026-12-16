@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a9746b"/>
+      <stop offset="100%" stop-color="#3e2723"/>
+    </linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#e7d4c5"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf8f4"/>
+      <stop offset="100%" stop-color="#f0e0d6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <g>
+    <path d="M150 34 C142 46 158 52 150 64 C144 72 152 78 150 84" stroke="#a9746b" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M180 30 C172 42 188 48 180 60 C174 68 182 74 180 80" stroke="#a9746b" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M120 30 C112 42 128 48 120 60 C114 68 122 74 120 80" stroke="#a9746b" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <g>
+      <path d="M100 92 L200 92 L190 250 C189 258 181 264 172 264 L128 264 C119 264 111 258 110 250 Z" fill="#ffffff" opacity="0.6"/>
+      <path d="M105 100 L195 100 L186 248 C185 256 178 260 171 260 L129 260 C122 260 115 256 114 248 Z" fill="url(#liq)"/>
+      <path d="M105 100 L195 100 L193 130 L107 130 Z" fill="url(#milk)" opacity="0.9"/>
+      <ellipse cx="150" cy="100" rx="45" ry="8" fill="#d7b8a3"/>
+      <circle cx="128" cy="150" r="4" fill="#fff7ed" opacity="0.6"/>
+      <circle cx="170" cy="170" r="3" fill="#fff7ed" opacity="0.5"/>
+      <rect x="106" y="178" width="88" height="44" rx="9" fill="#ffffff"/>
+      <text x="150" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="15" fill="#3e2723">CAFÉ</text>
+      <text x="150" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#8d6e63">MADJEED 2.0</text>
+      <rect x="146" y="238" width="8" height="18" rx="4" fill="#f59e0b"/>
+    </g>
+    <circle cx="226" cy="76" r="10" fill="#8d6e63"/>
+    <circle cx="212" cy="92" r="7" fill="#a1887f"/>
+    <circle cx="238" cy="96" r="6" fill="#a1887f"/>
+  </g>
+</svg>

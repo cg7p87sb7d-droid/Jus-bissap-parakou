@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="138" fill="url(#bg)"/>
+  <g>
+    <path d="M128 50 L128 78 C100 92 88 112 88 142 L88 238 C88 256 100 264 118 264 L182 264 C200 264 212 256 212 238 L212 142 C212 112 200 92 172 78 L172 50 Z" fill="#ffffff" opacity="0.55"/>
+    <path d="M94 96 L206 96 L206 238 C206 250 198 258 182 258 L118 258 C102 258 94 250 94 238 Z" fill="url(#liq)"/>
+    <ellipse cx="150" cy="96" rx="56" ry="8" fill="#fcd34d"/>
+    <circle cx="120" cy="130" r="5" fill="#fef3c7" opacity="0.8"/>
+    <circle cx="168" cy="150" r="4" fill="#fef3c7" opacity="0.7"/>
+    <circle cx="140" cy="140" r="3" fill="#fef3c7" opacity="0.6"/>
+    <rect x="90" y="168" width="120" height="46" rx="9" fill="#ffffff"/>
+    <text x="150" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="16" fill="#92400e">ANANAS</text>
+    <text x="150" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#d97706">MADJEED 2.0 SUPER JUS</text>
+    <rect x="124" y="26" width="52" height="24" rx="7" fill="#166534"/>
+    <rect x="124" y="34" width="52" height="6" fill="#22c55e"/>
+    <rect x="98" y="104" width="10" height="130" rx="5" fill="#ffffff" opacity="0.35"/>
+    <g>
+      <path d="M236 60 C232 76 232 88 236 100 C240 88 240 76 236 60" fill="#16a34a"/>
+      <path d="M222 70 C224 82 228 92 236 100 C232 88 228 78 222 70" fill="#22c55e"/>
+      <path d="M250 70 C248 82 244 92 236 100 C240 88 244 78 250 70" fill="#22c55e"/>
+      <path d="M236 100 L228 118 L244 118 Z" fill="#f59e0b"/>
+      <path d="M236 112 L226 130 L246 130 Z" fill="#fbbf24"/>
+    </g>
+  </g>
+</svg>
