@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace vendeur — Bissap Express Parakou</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-box { max-width: 380px; margin: 80px auto; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 28px; text-align: center; }
+    .login-box input { width: 100%; padding: 10px 12px; border: 1.5px solid #eadfca; border-radius: 10px; font-family: inherit; margin: 12px 0; }
+    .orders-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); font-size: 0.85rem; }
+    .orders-table th { background: var(--purple-dark); color: #fff; padding: 10px 12px; text-align: left; }
+    .orders-table td { padding: 10px 12px; border-bottom: 1px solid #f3ece2; vertical-align: top; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .status-nouvelle { background: #fef3c7; color: #92400e; }
+    .status-confirmee { background: #dbeafe; color: #1e40af; }
+    .status-livree { background: #dcfce7; color: #166534; }
+    .status-annulee { background: #ffe4e6; color: #9f1239; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 16px; border: 1px solid #f3ece2; }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--purple-dark); }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="login-view">
+    <div class="login-box">
+      <h2>🔐 Espace vendeur</h2>
+      <p style="color: var(--muted); font-size: 0.88rem;">Entrez le code vendeur pour voir les commandes de ce navigateur.</p>
+      <input type="password" id="pin" placeholder="Code vendeur">
+      <button class="btn btn-primary btn-block" id="login-btn">Entrer</button>
+      <p id="login-error" style="color: var(--pink); font-size: 0.82rem; margin-top: 8px;"></p>
+      <p style="margin-top: 16px;"><a href="index.html">← Retour à la boutique</a></p>
+    </div>
+  </div>
+
+  <div id="admin-view" hidden>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-logo">🍹</span><span class="brand-name">Espace vendeur <small>Bissap Express</small></span></a>
+        <div style="margin-left:auto; display:flex; gap:10px;">
+          <button class="btn btn-primary" id="export-btn" style="padding:9px 16px;">Exporter CSV</button>
+          <button class="icon-btn" id="logout-btn" title="Déconnexion">⎋</button>
+        </div>
+      </div>
+    </header>
+    <main class="container" style="padding-top:28px;">
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <strong style="color: var(--purple-dark);">Commandes</strong>
+        <select id="filter-status" style="padding:8px 12px; border-radius:10px; border:1.5px solid #eadfca; font-family:inherit;">
+          <option value="">Tous les statuts</option>
+          <option value="nouvelle">Nouvelle</option>
+          <option value="confirmee">Confirmée</option>
+          <option value="livree">Livrée</option>
+          <option value="annulee">Annulée</option>
+        </select>
+      </div>
+      <table class="orders-table">
+        <thead>
+          <tr><th>Réf</th><th>Date</th><th>Client</th><th>Articles</th><th>Total</th><th>Statut</th></tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const PIN = "1234";
+
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem("be_orders") || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem("be_orders", JSON.stringify(orders));
+    }
+
+    function login() {
+      if (document.getElementById("pin").value === PIN) {
+        sessionStorage.setItem("be_admin", "1");
+        showAdmin();
+      } else {
+        document.getElementById("login-error").textContent = "Code incorrect.";
+      }
+    }
+
+    function showAdmin() {
+      document.getElementById("login-view").hidden = true;
+      document.getElementById("admin-view").hidden = false;
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const filter = document.getElementById("filter-status").value;
+      const orders = getOrders().filter((o) => !filter || o.status === filter);
+
+      const todays = getOrders().filter((o) => new Date(o.date).toDateString() === new Date().toDateString());
+      const revenue = todays.filter((o) => o.status !== "annulee").reduce((s, o) => s + o.total, 0);
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><strong>${getOrders().length}</strong><span>Commandes au total</span></div>
+        <div class="stat"><strong>${todays.length}</strong><span>Commandes aujourd'hui</span></div>
+        <div class="stat"><strong>${revenue.toLocaleString("fr-FR")} F</strong><span>Chiffre du jour</span></div>
+        <div class="stat"><strong>${getOrders().filter((o) => o.status === "nouvelle").length}</strong><span>À traiter</span></div>`;
+
+      const body = document.getElementById("orders-body");
+      if (orders.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--muted); padding: 30px;">Aucune commande. Elles s'affichent ici quand un client commande depuis ce navigateur.</td></tr>`;
+        return;
+      }
+      body.innerHTML = "";
+      orders.forEach((o) => {
+        const items = o.items.map((i) => `${i.qty} × ${i.name} (${i.size})`).join("<br>");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${o.ref}</strong></td>
+          <td>${new Date(o.date).toLocaleString("fr-FR")}</td>
+          <td>${o.name}<br><a href="https://wa.me/${o.phone.replace(/[^0-9]/g, "")}" target="_blank">${o.phone}</a><br><small>${o.zone} · ${o.time}<br>${o.payment}</small></td>
+          <td>${items}${o.notes ? `<br><small>📝 ${o.notes}</small>` : ""}</td>
+          <td><strong>${o.total.toLocaleString("fr-FR")} FCFA</strong></td>
+          <td>
+            <span class="status status-${o.status}">${o.status}</span><br>
+            <select data-ref="${o.ref}" class="status-select" style="margin-top:6px; padding:4px; border-radius:8px; font-family:inherit; font-size:0.78rem;">
+              <option value="nouvelle">Nouvelle</option>
+              <option value="confirmee">Confirmée</option>
+              <option value="livree">Livrée</option>
+              <option value="annulee">Annulée</option>
+            </select>
+          </td>`;
+        body.appendChild(tr);
+        tr.querySelector(".status-select").value = o.status;
+      });
+    }
+
+    document.getElementById("login-btn").addEventListener("click", login);
+    document.getElementById("pin").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+
+    document.getElementById("filter-status").addEventListener("change", renderAdmin);
+
+    document.getElementById("orders-body").addEventListener("change", (e) => {
+      if (!e.target.classList.contains("status-select")) return;
+      const orders = getOrders();
+      const o = orders.find((x) => x.ref === e.target.dataset.ref);
+      if (o) { o.status = e.target.value; saveOrders(orders); renderAdmin(); }
+    });
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const rows = [["Réf", "Date", "Nom", "Téléphone", "Quartier", "Heure", "Paiement", "Articles", "Sous-total", "Livraison", "Total", "Statut"]];
+      getOrders().forEach((o) => {
+        rows.push([o.ref, new Date(o.date).toLocaleString("fr-FR"), o.name, o.phone, o.zone, o.time, o.payment,
+          o.items.map((i) => i.qty + "x " + i.name + " " + i.size).join(" | "),
+          o.subtotal, o.delivery, o.total, o.status]);
+      });
+      const csv = "\uFEFF" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "commandes-bissap-express.csv";
+      a.click();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("be_admin");
+      document.getElementById("admin-view").hidden = true;
+      document.getElementById("login-view").hidden = false;
+    });
+
+    if (sessionStorage.getItem("be_admin") === "1") showAdmin();
+  </script>
+</body>
+</html>

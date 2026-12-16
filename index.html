@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bissap Express Parakou — Vente de jus naturels</title>
+  <meta name="description" content="Commandez vos jus naturels de bissap, yaourt, ananas, baobab et café à Parakou. Livraison rapide, paiement à la livraison.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil">
+        <span class="brand-logo">🍹</span>
+        <span class="brand-name">Bissap Express <small>Parakou</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#catalogue">Nos jus</a>
+        <a href="#zones">Zones de livraison</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="open-cart" aria-label="Ouvrir le panier">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-badge">100 % naturel · Fabriqué à Parakou</p>
+        <h1>Des jus frais, pressés du jour, livrés chez vous à Parakou</h1>
+        <p class="hero-sub">Bissap, yaourt, ananas, baobab et café. Commandez en 2 minutes, payez à la livraison (espèces ou Mobile Money).</p>
+        <a href="#catalogue" class="btn btn-primary">Voir nos jus</a>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card c1"><span>🌺</span><strong>Bissap</strong></div>
+        <div class="hero-card c2"><span>🥛</span><strong>Yaourt</strong></div>
+        <div class="hero-card c3"><span>🍍</span><strong>Ananas</strong></div>
+        <div class="hero-card c4"><span>🌳</span><strong>Baobab</strong></div>
+        <div class="hero-card c5"><span>☕</span><strong>Café</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="catalogue" class="section">
+      <h2>Nos jus du jour</h2>
+      <p class="section-sub">Prix en FCFA · Bouteilles de 500 ml (1 L disponible en option)</p>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section id="zones" class="section">
+      <h2>Zones de livraison à Parakou</h2>
+      <p class="section-sub">Livraison du lundi au samedi, de 8h à 20h. Frais de livraison : 200 FCFA (offerts dès 5 000 FCFA d'achat).</p>
+      <div class="zones" id="zones-list"></div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div>
+        <h2>Contact</h2>
+        <p>📞 <span data-info="phone"></span></p>
+        <p>📍 Parakou, Bénin</p>
+        <p>🕗 Lundi – Samedi : 8h – 20h</p>
+        <p>💵 Paiement à la livraison : espèces ou Mobile Money (MTN MoMo / Moov Money)</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Panier" hidden>
+    <div class="cart-head">
+      <h3>Votre panier</h3>
+      <button class="icon-btn" id="close-cart" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </aside>
+
+  <div class="modal-overlay" id="order-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+      <div class="modal-head">
+        <h3 id="order-title">Finaliser la commande</h3>
+        <button class="icon-btn" id="close-order" aria-label="Fermer">✕</button>
+      </div>
+      <form id="order-form">
+        <label>Nom complet
+          <input type="text" id="f-name" required placeholder="Ex : Awa Sanni">
+        </label>
+        <label>Téléphone (WhatsApp si possible)
+          <input type="tel" id="f-phone" required placeholder="Ex : +229 01 97 00 00 00">
+        </label>
+        <label>Quartier de livraison
+          <select id="f-zone" required></select>
+        </label>
+        <label>Heure de livraison souhaitée
+          <select id="f-time" required>
+            <option value="Dès que possible">Dès que possible</option>
+            <option value="Matin (8h – 12h)">Matin (8h – 12h)</option>
+            <option value="Après-midi (12h – 17h)">Après-midi (12h – 17h)</option>
+            <option value="Soir (17h – 20h)">Soir (17h – 20h)</option>
+          </select>
+        </label>
+        <label>Mode de paiement (à la livraison)
+          <select id="f-payment" required>
+            <option value="Espèces">Espèces</option>
+            <option value="MTN MoMo">MTN MoMo</option>
+            <option value="Moov Money">Moov Money</option>
+          </select>
+        </label>
+        <label>Précisions (facultatif)
+          <textarea id="f-notes" rows="2" placeholder="Ex : sans trop de sucre, appeler avant d'arriver…"></textarea>
+        </label>
+        <div class="order-total" id="order-total"></div>
+        <button type="submit" class="btn btn-primary btn-block">Envoyer la commande sur WhatsApp</button>
+        <p class="order-hint">Votre commande s'ouvrira dans WhatsApp, prête à être envoyée. Paiement à la livraison.</p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Bissap Express Parakou — Jus naturels livrés à Parakou.</p>
+      <p><a href="admin.html">Espace vendeur</a></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
