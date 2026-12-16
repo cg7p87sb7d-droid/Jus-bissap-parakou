@@ -6,44 +6,54 @@
   <title>Espace vendeur — MADJEED 2.0 SUPER JUS</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("be_theme") || "light";
+  </script>
   <style>
-    body { background: var(--bg); }
-    .login-box { max-width: 400px; margin: 80px auto; background: #fff; border-radius: 22px; box-shadow: var(--shadow-lg); padding: 32px; text-align: center; animation: rise 0.6s var(--ease) both; }
-    .login-box h2 { color: var(--purple-deep); margin-bottom: 6px; }
+    body { background: var(--bg); color: var(--text); }
+    .login-box { max-width: 400px; margin: 80px auto; background: var(--card); border: 1px solid var(--border-soft); border-radius: 22px; box-shadow: var(--shadow-lg); padding: 32px; text-align: center; animation: rise 0.6s var(--ease) both; }
+    .login-box h2 { color: var(--purple); margin-bottom: 6px; }
     .login-box p { color: var(--muted); font-size: 0.86rem; }
-    .login-box input { width: 100%; padding: 12px 14px; border: 1.5px solid #eadfce; border-radius: 12px; font-family: inherit; font-size: 1rem; margin: 16px 0 12px; transition: border-color .2s, box-shadow .2s; }
+    .login-box input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--text); margin: 16px 0 12px; transition: border-color .2s, box-shadow .2s; }
     .login-box input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12); }
     .panel { margin-top: 28px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 28px; }
-    .stat { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 18px; border: 1px solid #f1e8ff; transition: transform .3s var(--ease), box-shadow .3s; }
+    .stat { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 18px; border: 1px solid var(--border-soft); transition: transform .3s var(--ease), box-shadow .3s; }
     .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .stat strong { display: block; font-size: 1.55rem; background: linear-gradient(120deg, var(--purple-deep), var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat strong { display: block; font-size: 1.55rem; background: linear-gradient(120deg, #a78bfa, var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .stat span { font-size: 0.8rem; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 28px; }
-    .card { background: #fff; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid #f1e8ff; padding: 20px; }
-    .card h3 { color: var(--purple-deep); font-size: 1rem; margin-bottom: 14px; }
-    .orders-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #f1e8ff; font-size: 0.85rem; }
+    .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-soft); padding: 20px; }
+    .card h3 { color: var(--purple); font-size: 1rem; margin-bottom: 14px; }
+    .orders-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border-soft); font-size: 0.85rem; }
     .orders-table th { background: linear-gradient(135deg, var(--purple-deep), var(--purple)); color: #fff; padding: 12px 14px; text-align: left; }
-    .orders-table td { padding: 12px 14px; border-bottom: 1px solid #f3ecff; vertical-align: top; }
+    .orders-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
     .orders-table tr { transition: background .2s; }
-    .orders-table tr:hover { background: #faf5ff; }
+    .orders-table tr:hover { background: var(--hover-bg); }
     .status { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .status-nouvelle { background: #fef3c7; color: #92400e; }
     .status-confirmee { background: #dbeafe; color: #1e40af; }
     .status-livree { background: #dcfce7; color: #166534; }
     .status-annulee { background: #ffe4e6; color: #9f1239; }
     .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
-    .toolbar input, .toolbar select { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #eadfce; font-family: inherit; font-size: 0.9rem; background: #fff; }
+    .toolbar input, .toolbar select { padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border); font-family: inherit; font-size: 0.9rem; background: var(--card); color: var(--text); }
     .toolbar input:focus, .toolbar select:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12); }
     .wa-btn { display: inline-flex; align-items: center; gap: 6px; background: #dcfce7; color: #166534; text-decoration: none; font-weight: 700; font-size: 0.78rem; padding: 7px 12px; border-radius: 999px; transition: transform .2s var(--ease), box-shadow .2s; }
     .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(22, 101, 52, 0.2); }
     .rank-row { margin-bottom: 12px; }
-    .rank-row .rank-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--purple-deep); font-weight: 600; }
-    .rank-bar { height: 10px; border-radius: 999px; background: #f3e8ff; overflow: hidden; }
+    .rank-row .rank-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--purple); font-weight: 600; }
+    .rank-bar { height: 10px; border-radius: 999px; background: var(--border-soft); overflow: hidden; }
     .rank-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--pink)); width: 0; transition: width 1s var(--ease); }
     .btn-sm { padding: 8px 16px; font-size: 0.82rem; border-radius: 999px; border: none; cursor: pointer; font-weight: 700; font-family: inherit; }
     .btn-danger { background: #fff1f6; color: #be123c; }
     .btn-danger:hover { background: #ffe4e6; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+    [data-theme="dark"] .status-nouvelle { background: #3f2d0a; color: #fcd34d; }
+    [data-theme="dark"] .status-confirmee { background: #0c2a4d; color: #93c5fd; }
+    [data-theme="dark"] .status-livree { background: #0a3d1f; color: #86efac; }
+    [data-theme="dark"] .status-annulee { background: #4c0d22; color: #fda4af; }
+    [data-theme="dark"] .wa-btn { background: #0a3d1f; color: #86efac; }
+    [data-theme="dark"] .btn-danger { background: #4c0d22; color: #fda4af; }
     .empty { text-align: center; color: var(--muted); padding: 40px 20px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
@@ -66,7 +76,8 @@
     <header class="header">
       <div class="container header-inner">
         <a class="brand" href="index.html"><span class="brand-logo">🍹</span><span class="brand-name">Espace vendeur <small>MADJEED 2.0 Super Jus</small></span></a>
-        <div style="margin-left:auto; display:flex; gap:10px;">
+        <div style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le thème">🌙</button>
           <button class="btn btn-primary" id="export-btn" style="padding:9px 18px;">⬇ Exporter CSV</button>
           <button class="icon-btn" id="logout-btn" title="Déconnexion">⎋</button>
         </div>
@@ -171,8 +182,8 @@
               <animate attributeName="height" from="0" to="${Math.max(h, 3)}" dur="0.6s" fill="freeze"/>
               <animate attributeName="y" from="122" to="${122 - Math.max(h, 3)}" dur="0.6s" fill="freeze"/>
             </rect>
-            <text x="21" y="136" text-anchor="middle" font-size="9" fill="#6f6a85">${d.label}</text>
-            <text x="21" y="${114 - Math.max(h, 3)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3b0a68">${d.value > 0 ? fmt(d.value) : ""}</text>
+            <text x="21" y="136" text-anchor="middle" font-size="9" style="fill: var(--muted);">${d.label}</text>
+            <text x="21" y="${114 - Math.max(h, 3)}" text-anchor="middle" font-size="8.5" font-weight="700" style="fill: var(--purple);">${d.value > 0 ? fmt(d.value) : ""}</text>
           </g>`;
       });
       document.getElementById("chart").innerHTML = `
@@ -295,6 +306,19 @@
       document.getElementById("admin-view").hidden = true;
       document.getElementById("login-view").hidden = false;
     });
+
+    const themeToggle = document.getElementById("theme-toggle");
+    function applyThemeIcon() {
+      themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+    }
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("be_theme", next);
+      applyThemeIcon();
+      renderAdmin();
+    });
+    applyThemeIcon();
 
     if (sessionStorage.getItem("be_admin") === "1") showAdmin();
   </script>

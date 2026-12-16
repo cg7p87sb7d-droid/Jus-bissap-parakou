@@ -319,6 +319,18 @@ window.addEventListener("scroll", () => {
   progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
 }, { passive: true });
 
+const themeToggle = document.getElementById("theme-toggle");
+function applyThemeIcon() {
+  themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+}
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("be_theme", next);
+  applyThemeIcon();
+});
+applyThemeIcon();
+
 document.querySelector('[data-info="phone"]').textContent = CONFIG.contactPhone;
 document.querySelector('[data-info="momo"]').textContent = CONFIG.momoNumber;
 document.getElementById("year").textContent = new Date().getFullYear();

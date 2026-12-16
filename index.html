@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("be_theme") || "light";
+  </script>
 </head>
 <body>
   <div class="progress-bar" id="progress-bar"></div>
@@ -27,6 +30,7 @@
         <a href="#zones">Zones de livraison</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le thème clair ou sombre">🌙</button>
       <button class="cart-btn" id="open-cart" aria-label="Ouvrir le panier">
         🛒 <span class="cart-count" id="cart-count">0</span>
       </button>
