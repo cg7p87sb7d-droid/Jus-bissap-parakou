@@ -1,4 +1,4 @@
-# Bissap Express Parakou — SaaS de vente de jus 🍹
+# MADJEED 2.0 SUPER JUS — SaaS de vente de jus 🍹
 
 Site de vente en ligne (version 1, 100 % HTML/CSS/JS, sans backend) pour la vente et la livraison de jus naturels à Parakou, Bénin : **bissap, yaourt, ananas, baobab et café**.
 
@@ -16,7 +16,7 @@ Tout se règle dans `config.js` :
 
 | Champ | Description |
 |---|---|
-| `whatsappNumber` | Votre numéro WhatsApp au format international sans `+` (ex. `2290197000000`). **À changer absolument.** |
+| `whatsappNumber` | Votre numéro WhatsApp au format international sans `+` (ex. `2290196622047`). **À changer absolument.** |
 | `zoneDeliveryFee` | Frais de livraison par quartier de Parakou. |
 | `deliveryFee` | Frais par défaut si un quartier manque. |
 | `freeDeliveryFrom` | Montant d'achat à partir duquel la livraison est offerte. |

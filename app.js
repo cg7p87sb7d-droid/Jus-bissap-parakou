@@ -237,7 +237,8 @@ document.addEventListener("click", (e) => {
 document.getElementById("f-zone").addEventListener("change", updateOrderTotal);
 document.getElementById("order-form").addEventListener("submit", handleFormSubmit);
 
-document.querySelector('[data-info="phone"]').textContent = "+" + CONFIG.whatsappNumber.replace(/(\d{3})(?=\d)/g, "$1 ");
+document.querySelector('[data-info="phone"]').textContent = CONFIG.contactPhone;
+document.querySelector('[data-info="momo"]').textContent = CONFIG.momoNumber;
 document.getElementById("year").textContent = new Date().getFullYear();
 renderProducts();
 renderZones();

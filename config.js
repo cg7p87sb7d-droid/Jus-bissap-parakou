@@ -1,6 +1,8 @@
 const CONFIG = {
-  businessName: "Bissap Express Parakou",
-  whatsappNumber: "2290197000000",
+  businessName: "MADJEED 2.0 SUPER JUS",
+  whatsappNumber: "2290196622047",
+  contactPhone: "01 94 77 61 14",
+  momoNumber: "01 96 62 20 47",
   deliveryFee: 200,
   freeDeliveryFrom: 5000,
   zoneDeliveryFee: {
